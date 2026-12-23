@@ -1,0 +1,30 @@
+diff --git a/infrastructure/oauth2-server/src/main/java/kh/edu/istad/infrastructure/oauth2server/config/AuthorizationServerConfig.java b/infrastructure/oauth2-server/src/main/java/kh/edu/istad/infrastructure/oauth2server/config/AuthorizationServerConfig.java
+index e0a3be0..9542708 100644
+--- a/infrastructure/oauth2-server/src/main/java/kh/edu/istad/infrastructure/oauth2server/config/AuthorizationServerConfig.java
++++ b/infrastructure/oauth2-server/src/main/java/kh/edu/istad/infrastructure/oauth2server/config/AuthorizationServerConfig.java
+@@ -5,6 +5,7 @@ import com.nimbusds.jose.jwk.RSAKey;
+ import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
+ import com.nimbusds.jose.jwk.source.JWKSource;
+ import com.nimbusds.jose.proc.SecurityContext;
++import org.springframework.beans.factory.annotation.Value;
+ import org.springframework.context.annotation.Bean;
+ import org.springframework.context.annotation.Configuration;
+ import org.springframework.core.annotation.Order;
+@@ -120,10 +121,12 @@ public class AuthorizationServerConfig {
+     }
+     // 6. AuthorizationServerSettings (Required component)
+     @Bean
+-    public AuthorizationServerSettings authorizationServerSettings() {
++    public AuthorizationServerSettings authorizationServerSettings(
++            @Value("${app.oauth2.issuer:http://localhost:9000}") String issuer) {
+         return AuthorizationServerSettings.builder()
+-                // 1. Explicitly set your Authorization Server's public address
+-                .issuer("http://localhost:9000") // In production: "https://auth.domain.com"
++                // 1. Issuer comes from APP_OAUTH2_ISSUER (default keeps local dev unchanged).
++                //    Must equal the issuer-uri that every resource server / client uses.
++                .issuer(issuer)
+ 
+                 // 2. clientAuthentication(Optional) Customize any endpoint path if you want /v1/ paths
+                 // .tokenEndpoint("/oauth2/v1/token")
+}
+}
