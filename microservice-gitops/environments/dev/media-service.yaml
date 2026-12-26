@@ -1,4 +1,5 @@
 port: 8086
 image:
-  repository: ghcr.io/narongseu/media-service
-  tag: "latest"
+  repository: istad/media-service
+  tag: "dev"
+replicas: 0

@@ -1,4 +1,4 @@
 port: 8888
 image:
-  repository: ghcr.io/narongseu/config-server
-  tag: "latest"
+  repository: istad/config-server
+  tag: "dev"

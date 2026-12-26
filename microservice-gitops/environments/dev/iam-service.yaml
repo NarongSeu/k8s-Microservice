@@ -1,4 +1,5 @@
 port: 9000
 image:
-  repository: ghcr.io/narongseu/iam-service
-  tag: "latest"
+  repository: istad/iam-service
+  tag: "dev"
+replicas: 0

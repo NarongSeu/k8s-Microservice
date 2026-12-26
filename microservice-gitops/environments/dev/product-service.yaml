@@ -1,4 +1,5 @@
 port: 8088
 image:
-  repository: ghcr.io/narongseu/product-service
-  tag: "latest"
+  repository: istad/product-service
+  tag: "dev"
+replicas: 0

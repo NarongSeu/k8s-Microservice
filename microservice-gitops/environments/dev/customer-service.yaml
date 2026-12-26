@@ -1,4 +1,5 @@
 port: 9091
 image:
-  repository: ghcr.io/narongseu/customer-service
-  tag: "latest"
+  repository: istad/customer-service
+  tag: "dev"
+replicas: 0

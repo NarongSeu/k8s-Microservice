@@ -1,4 +1,5 @@
 port: 9090
 image:
-  repository: ghcr.io/narongseu/business-service
-  tag: "latest"
+  repository: istad/business-service
+  tag: "dev"
+replicas: 0

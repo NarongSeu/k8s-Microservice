@@ -1,4 +1,5 @@
 port: 3000
 image:
-  repository: ghcr.io/narongseu/order-service
-  tag: "latest"
+  repository: istad/order-service
+  tag: "dev"
+replicas: 0
