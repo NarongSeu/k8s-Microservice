@@ -2,3 +2,7 @@ port: 8888
 image:
   repository: istad/config-server
   tag: "dev"
+env:
+  SPRING_CLOUD_CONSUL_HOST: consul
+  SPRING_CLOUD_CONSUL_DISCOVERY_HOSTNAME: config-server
+  SPRING_CLOUD_CONSUL_DISCOVERY_HEALTHCHECKURL: http://config-server:8888/actuator/health
