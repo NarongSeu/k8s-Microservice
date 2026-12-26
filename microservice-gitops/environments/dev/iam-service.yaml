@@ -3,3 +3,7 @@ image:
   repository: istad/iam-service
   tag: "dev"
 replicas: 1
+env:
+  VAULT_URI: https://vault:8200
+  DB_URL: jdbc:postgresql://postgres:9543/iam-service
+  REDIS_HOST: redis
