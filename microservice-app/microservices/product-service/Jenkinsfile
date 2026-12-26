@@ -1,0 +1,46 @@
+pipeline {
+  agent any            // needs JDK 25, Docker and git
+  environment {
+    SERVICE    = 'product-service'
+    REGISTRY   = 'ghcr.io/CHANGE_ME'
+    GITOPS     = 'github.com/CHANGE_ME/microservice-gitops.git'
+    NEXUS_URL  = 'http://CHANGE_ME:8087/repository/maven-public/'
+  }
+  stages {
+    stage('Build jar') {
+      steps {
+        script { env.TAG = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim() }
+        withCredentials([usernamePassword(credentialsId: 'nexus', usernameVariable: 'NEXUS_USER', passwordVariable: 'NEXUS_PASSWORD')]) {
+          sh './gradlew :microservices:product-service:bootJar -Pnexus.public.url="$NEXUS_URL" --no-daemon'
+        }
+      }
+    }
+    stage('Image') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'registry', usernameVariable: 'U', passwordVariable: 'P')]) {
+          sh '''
+            rm -rf .image && mkdir .image
+            cp "$(ls microservices/product-service/build/libs/*.jar | grep -v -- -plain)" .image/app.jar
+            echo "$P" | docker login "${REGISTRY%%/*}" -u "$U" --password-stdin
+            docker build -f microservices/product-service/Dockerfile -t "$REGISTRY/$SERVICE:$TAG" .image
+            docker push "$REGISTRY/$SERVICE:$TAG"
+          '''
+        }
+      }
+    }
+    stage('Update GitOps') {
+      steps {
+        withCredentials([usernamePassword(credentialsId: 'gitops', usernameVariable: 'U', passwordVariable: 'P')]) {
+          sh '''
+            rm -rf .gitops
+            git -c credential.helper='!f() { echo username=$U; echo password=$P; }; f' clone "https://$GITOPS" .gitops
+            cd .gitops
+            sed -i "s|^  tag:.*|  tag: \\"$TAG\\"|" environments/dev/$SERVICE.yaml
+            git -c user.name=jenkins -c user.email=jenkins@local commit -am "dev: $SERVICE $TAG" || exit 0
+            git -c credential.helper='!f() { echo username=$U; echo password=$P; }; f' push
+          '''
+        }
+      }
+    }
+  }
+}

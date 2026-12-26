@@ -1,0 +1,26 @@
+diff --git a/microservices/customer-service/customer-service-main/src/main/resources/application.yaml b/microservices/customer-service/customer-service-main/src/main/resources/application.yaml
+index 6e1cdf9..09cbb90 100644
+--- a/microservices/customer-service/customer-service-main/src/main/resources/application.yaml
++++ b/microservices/customer-service/customer-service-main/src/main/resources/application.yaml
+@@ -37,7 +37,7 @@ spring:
+ 
+   config:
+     import:
+-     - "consul:localhost:8500"
++     - "consul:${CONSUL_HOST:localhost}:8500"
+      - "configserver:"
+   cloud:
+     config:
+diff --git a/microservices/order-service/order-service-main/src/main/resources/application.yaml b/microservices/order-service/order-service-main/src/main/resources/application.yaml
+index 8ec4662..f333985 100644
+--- a/microservices/order-service/order-service-main/src/main/resources/application.yaml
++++ b/microservices/order-service/order-service-main/src/main/resources/application.yaml
+@@ -57,7 +57,7 @@ spring:
+   config:
+     import:
+       #- "optional:consul:"
+-      - "optional:consul:127.0.0.1:8500"
++      - "optional:consul:${CONSUL_HOST:127.0.0.1}:8500"
+       #- ":vault://"
+       - "configserver:"
+ 

@@ -1,5 +1,0 @@
-services:
-  customer-service:
-    ports: ["127.0.0.1:9091:9091"]
-  order-service:
-    ports: ["127.0.0.1:3000:3000"]

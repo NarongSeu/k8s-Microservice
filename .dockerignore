@@ -1,3 +1,0 @@
-# Only the staged jars are needed in the build context.
-*
-!artifacts/*.jar
