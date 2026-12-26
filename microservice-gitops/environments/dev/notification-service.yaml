@@ -1,0 +1,4 @@
+port: 9099
+image:
+  repository: ghcr.io/narongseu/notification-service
+  tag: "latest"

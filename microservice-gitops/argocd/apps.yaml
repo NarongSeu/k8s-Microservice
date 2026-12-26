@@ -1,0 +1,55 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: consul
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/NarongSeu/k8s-Microservice.git
+    targetRevision: main
+    path: microservice-gitops/infra
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: dev
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true]
+---
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: microservices
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - name: config-server
+          - name: gateway-server
+          - name: business-service
+          - name: customer-service
+          - name: iam-service
+          - name: media-service
+          - name: notification-service
+          - name: order-service
+          - name: product-service
+  template:
+    metadata:
+      name: '{{name}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/NarongSeu/k8s-Microservice.git
+        targetRevision: main
+        path: microservice-gitops/chart
+        helm:
+          releaseName: '{{name}}'
+          valueFiles:
+            - ../environments/dev/{{name}}.yaml
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: dev
+      syncPolicy:
+        automated: {prune: true, selfHeal: true}
+        syncOptions: [CreateNamespace=true]

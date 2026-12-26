@@ -1,0 +1,4 @@
+port: 9999
+image:
+  repository: ghcr.io/narongseu/gateway-server
+  tag: "latest"
