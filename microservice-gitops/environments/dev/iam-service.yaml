@@ -2,4 +2,4 @@ port: 9000
 image:
   repository: istad/iam-service
   tag: "dev"
-replicas: 0
+replicas: 1
